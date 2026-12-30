@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Joanna Kay Crider — 2027 &amp; Eternity</title>
+  <meta name="description" content="A 3D love letter from Shishir Nath to Joanna Kay Crider, asking you to marry me again for 2027 and eternity." />
+  <meta name="theme-color" content="#14090e" />
+
+  <!-- Open Graph for sweet preview when texted to her -->
+  <meta property="og:title" content="For Joanna Kay Crider (BabyGirl) — Open Me" />
+  <meta property="og:description" content="Shishir wrote you a little letter for 2027 and eternity..." />
+  <meta property="og:type" content="website" />
+
+  <!-- Luxury Editorial & Calligraphy Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-screen Three.js 3D atmosphere (starfield, petals, roller-coaster ribbon, 3D interlocking wedding rings, celebration fireworks) -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Soft radial vignette & romantic glow overlays -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="celebration-flash" id="celebration-flash" aria-hidden="true"></div>
+
+  <!-- Minimal top bar -->
+  <header class="top-bar">
+    <div class="year-badge" id="year-badge" aria-label="2026 to 2027 and eternity">
+      <span class="year-from">2026</span>
+      <span class="year-arrow" aria-hidden="true">⟶</span>
+      <span class="year-to">2027 &amp; ∞</span>
+    </div>
+
+    <div class="top-controls">
+      <button
+        type="button"
+        class="icon-btn"
+        id="sound-toggle"
+        aria-label="Toggle sound effects"
+        aria-pressed="true"
+        title="Sound On"
+      >
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3D Stage -->
+  <main class="stage" id="stage" data-phase="sealed">
+    <!-- STAGE 1: Sealed 3D Envelope -->
+    <section class="envelope-stage" id="envelope-stage" aria-label="Sealed love letter envelope">
+      <div class="envelope-float">
+        <div class="envelope-tilt" id="envelope-tilt">
+          <div class="envelope-3d" id="envelope-3d" role="button" tabindex="0" aria-label="Tap the wax seal to open your love letter">
+            <!-- Envelope Back Interior -->
+            <div class="env-back">
+              <div class="env-liner">
+                <svg class="liner-pattern" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <pattern id="foil-stars" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <circle cx="20" cy="20" r="1.2" fill="rgba(218,179,106,0.45)" />
+                      <path d="M20 13 L21.1 18.9 L27 20 L21.1 21.1 L20 27 L18.9 21.1 L13 20 L18.9 18.9 Z" fill="rgba(218,179,106,0.22)" />
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="260" fill="url(#foil-stars)" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Rising Folded Letter peeking inside -->
+            <div class="env-letter-preview" id="env-letter-preview" aria-hidden="true">
+              <div class="preview-foil-frame">
+                <span class="preview-script">My Dearest Joanna,</span>
+                <div class="preview-lines">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span class="preview-heart">♥</span>
+              </div>
+            </div>
+
+            <!-- Envelope Front Pocket (left, right, bottom flaps) -->
+            <div class="env-pocket">
+              <div class="env-flap-left"></div>
+              <div class="env-flap-right"></div>
+              <div class="env-flap-bottom"></div>
+              <div class="env-address">
+                <span class="env-eyebrow">A Private Letter</span>
+                <span class="env-to" id="env-to">For Joanna</span>
+                <span class="env-sub" id="env-sub">Joanna Kay Crider · BabyGirl</span>
+              </div>
+              <div class="env-foil-sheen" aria-hidden="true"></div>
+            </div>
+
+            <!-- Envelope Top Flap (hinges in true 3D) -->
+            <div class="env-flap-top" id="env-flap-top">
+              <div class="env-flap-top-face env-flap-top-outer">
+                <div class="env-foil-sheen" aria-hidden="true"></div>
+              </div>
+              <div class="env-flap-top-face env-flap-top-inner"></div>
+            </div>
+
+            <!-- Wax Seal Button -->
+            <div class="wax-seal" id="wax-seal" aria-hidden="true">
+              <div class="wax-seal-ring"></div>
+              <div class="wax-seal-core">
+                <svg class="wax-emblem" viewBox="0 0 64 64" fill="none">
+                  <path
+                    d="M32 49 C22 41, 13 34, 13 24.5 C13 18.8, 17.4 14.5, 22.8 14.5 C26.6 14.5, 29.9 16.5, 32 19.6 C34.1 16.5, 37.4 14.5, 41.2 14.5 C46.6 14.5, 51 18.8, 51 24.5 C51 34, 42 41, 32 49 Z"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    fill="rgba(246, 214, 146, 0.14)"
+                  />
+                  <path
+                    d="M21 31 C24.5 27, 29 27, 32 31 C35 35, 39.5 35, 43 31"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <span class="wax-shimmer"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="envelope-prompt" id="envelope-prompt">
+        <p class="prompt-title">I saved something for you</p>
+        <p class="prompt-hint">
+          <span class="prompt-dot" aria-hidden="true"></span>
+          Tap the wax seal to break it open
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 2 & 3: Unfolding 3D Tri-Fold Love Letter -->
+    <section class="letter-stage" id="letter-stage" aria-label="Love letter" aria-hidden="true">
+      <div class="letter-scroll-shell" id="letter-scroll-shell">
+        <div class="letter-3d-wrap" id="letter-3d-wrap">
+          <article class="letter-card" id="letter-card">
+            <!-- Top Panel (folds down during opening animation) -->
+            <div class="letter-panel letter-panel-top" id="panel-top">
+              <div class="panel-face panel-front">
+                <div class="foil-corner fc-tl" aria-hidden="true"></div>
+                <div class="foil-corner fc-tr" aria-hidden="true"></div>
+                <div class="letter-monogram" aria-hidden="true">
+                  <span class="monogram-line"></span>
+                  <svg viewBox="0 0 60 28" class="rings-mini" fill="none">
+                    <circle cx="23" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="37" cy="14" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                  <span class="monogram-line"></span>
+                </div>
+                <p class="letter-date" id="letter-date">New Year’s Eve · 2026</p>
+                <h1 class="letter-salutation" id="letter-salutation">My Dearest Joanna,</h1>
+                <p class="letter-lead" id="letter-lead">
+                  Before the clock hands tip us into 2027, I wanted to stop time for one quiet moment, look you in the eyes, and put into words what my heart has been screaming all year.
+                </p>
+              </div>
+              <div class="panel-face panel-back">
+                <div class="back-ornament">
+                  <span class="back-script">Locked In For Eternity</span>
+                  <span class="back-year">2027</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Panel (Stationary center fold) -->
+            <div class="letter-panel letter-panel-mid" id="panel-mid">
+              <div class="panel-crease-top" aria-hidden="true"></div>
+
+              <!-- Roller Coaster -> Eternity visual flourish -->
+              <figure class="coaster-journey" aria-label="From a roller coaster 2026 to eternal golden 2027">
+                <div class="coaster-labels">
+                  <span>2026 · The Roller Coaster</span>
+                  <span>2027 · Smooth Eternity</span>
+                </div>
+                <svg class="coaster-svg" viewBox="0 0 560 92" fill="none">
+                  <defs>
+                    <linearGradient id="coasterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8b4252" />
+                      <stop offset="45%" stop-color="#c9954c" />
+                      <stop offset="100%" stop-color="#e7c375" />
+                    </linearGradient>
+                  </defs>
+                  <!-- Subtle track rail glow -->
+                  <path
+                    class="coaster-path-glow"
+                    d="M16 66 C56 66, 68 18, 106 18 C144 18, 152 76, 192 72 C226 69, 236 28, 272 28 C306 28, 314 62, 352 54 C394 46, 424 44, 470 44 C500 44, 514 26, 534 44 C544 53, 550 44, 544 44"
+                    stroke="url(#coasterGrad)"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                  <!-- Main animated path -->
+                  <path
+                    class="coaster-path"
+                    id="coaster-path"
+                    d="M16 66 C56 66, 68 18, 106 18 C144 18, 152 76, 192 72 C226 69, 236 28, 272 28 C306 28, 314 62, 352 54 C394 46, 424 44, 470 44 C500 44, 514 26, 534 44"
+                    stroke="url(#coasterGrad)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <!-- Tiny golden start heart and infinity end -->
+                  <circle cx="16" cy="66" r="4" fill="#8b4252" />
+                  <circle cx="106" cy="18" r="2.6" fill="#c9954c" />
+                  <circle cx="192" cy="72" r="2.6" fill="#c9954c" />
+                  <circle cx="272" cy="28" r="2.6" fill="#d9ab5b" />
+                  <path
+                    d="M522 44 C522 36, 532 36, 536 44 C540 52, 550 52, 550 44 C550 36, 540 36, 536 44 C532 52, 522 52, 522 44 Z"
+                    stroke="#d4a24d"
+                    stroke-width="2"
+                    fill="none"
+                  />
+                </svg>
+              </figure>
+
+              <div class="letter-body" id="letter-body">
+                <p>
+                  We have had a true roller coaster of a year. The dizzying highs, the unexpected drops, the sharp turns that made us catch our breath—we rode through every single inch of it side by side, holding on tighter when the tracks shook.
+                </p>
+                <p>
+                  And if this year taught me one unshakable truth, it’s that there is nobody else on earth I’d ever want in the seat next to me. Not in the calm moments, not in the chaos, not in the low places, and certainly not in the brightest ones ahead.
+                </p>
+                <p>
+                  In <strong>2027</strong>, I don’t just want another year with you—I want to be completely, unapologetically <em>yours</em>. Chosen again. Promised again. <strong>Locked in for eternity.</strong>
+                </p>
+              </div>
+
+              <div class="panel-crease-bottom" aria-hidden="true"></div>
+            </div>
+
+            <!-- Bottom Panel (folds up during opening animation — holds THE QUESTION) -->
+            <div class="letter-panel letter-panel-bot" id="panel-bot">
+              <div class="panel-face panel-front proposal-panel">
+                <div class="proposal-ornament" aria-hidden="true">
+                  <svg class="proposal-rings" viewBox="0 0 120 68" fill="none">
+                    <defs>
+                      <linearGradient id="ringGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f7de9c" />
+                        <stop offset="48%" stop-color="#c9933b" />
+                        <stop offset="100%" stop-color="#f0cd7e" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Subtle sparkle rays -->
+                    <path d="M60 4 L60 12 M44 10 L48 16 M76 10 L72 16" stroke="#d4a24d" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+                    <!-- Diamond hint above left ring -->
+                    <polygon points="48,14 53,20 48,24 43,20" fill="#fffaf0" stroke="#d4a24d" stroke-width="1.1" />
+                    <!-- Left ring -->
+                    <circle cx="48" cy="40" r="17" stroke="url(#ringGold)" stroke-width="4.2" />
+                    <!-- Right ring -->
+                    <circle cx="72" cy="40" r="17" stroke="url(#ringGold)" stroke-width="4.2" />
+                    <!-- Interlock overlap arc -->
+                    <path d="M56.5 25.3 A17 17 0 0 1 64.9 40" stroke="url(#ringGold)" stroke-width="4.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+
+                <p class="proposal-kicker">So right here, with all of my heart...</p>
+                <h2 class="proposal-question" id="proposal-question">Will you marry me again?</h2>
+                <p class="proposal-subtext">Locked in for 2027, and every single lifetime after.</p>
+
+                <div class="letter-signature" id="letter-signature">
+                  <span class="sig-close">Forever &amp; always yours,</span>
+                  <span class="sig-name" id="sig-name">Shishir Nath</span>
+                </div>
+
+                <!-- Interactive Answer Buttons -->
+                <div class="proposal-actions" id="proposal-actions">
+                  <button type="button" class="btn-yes" id="btn-yes">
+                    <span class="btn-yes-shimmer" aria-hidden="true"></span>
+                    <span class="btn-yes-label">Yes, Forever &amp; Always</span>
+                    <span class="btn-yes-icon" aria-hidden="true">💍</span>
+                  </button>
+
+                  <button type="button" class="btn-maybe" id="btn-maybe">
+                    Let me think...
+                  </button>
+                </div>
+
+                <p class="playful-note" id="playful-note" aria-live="polite"></p>
+
+                <div class="foil-corner fc-bl" aria-hidden="true"></div>
+                <div class="foil-corner fc-br" aria-hidden="true"></div>
+              </div>
+
+              <div class="panel-face panel-back">
+                <span class="back-seal-mark">♥</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Subtle scroll hint on smaller phone screens -->
+      <button type="button" class="refold-link" id="btn-refold" aria-label="Close letter back into envelope">
+        ↺ Fold back into envelope
+      </button>
+    </section>
+
+    <!-- STAGE 4: YES Celebration + Spotify Launch & Embedded Player -->
+    <section class="celebration-stage" id="celebration-stage" aria-label="Celebration" aria-hidden="true">
+      <div class="celebration-card">
+        <div class="celeb-rings" aria-hidden="true">
+          <svg viewBox="0 0 120 68" fill="none">
+            <defs>
+              <linearGradient id="celebGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0bd" />
+                <stop offset="50%" stop-color="#d49c42" />
+                <stop offset="100%" stop-color="#fae19c" />
+              </linearGradient>
+            </defs>
+            <circle cx="48" cy="36" r="18" stroke="url(#celebGold)" stroke-width="4.5" />
+            <circle cx="72" cy="36" r="18" stroke="url(#celebGold)" stroke-width="4.5" />
+            <path d="M57 20.5 A18 18 0 0 1 65.5 36" stroke="url(#celebGold)" stroke-width="4.5" stroke-linecap="round" />
+            <polygon points="48,10 53,16 48,20 43,16" fill="#fffdf6" stroke="#f0c86e" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <p class="celeb-kicker">IT’S OFFICIAL · 2027 &amp; ETERNITY</p>
+        <h2 class="celeb-title">She Said Yes!</h2>
+        <p class="celeb-message" id="celeb-message">
+          Locked in forever. No matter how wild the ride, every single year from here belongs to us. Raise a glass with me to 2027—I love you endlessly.
+        </p>
+
+        <!-- Song Reveal: Native Spotify App, falling back to the official Spotify Web Player -->
+        <div class="spotify-box">
+          <div class="spotify-header">
+            <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+              <span class="vinyl-core"></span>
+            </span>
+            <div class="spotify-meta">
+              <span class="now-playing-label" id="now-playing-label">OUR SONG</span>
+              <span class="song-title" id="song-title">Friends in Low Places</span>
+              <span class="song-artist" id="song-artist">Brooks Jefferson</span>
+            </div>
+          </div>
+
+          <p class="spotify-status" id="spotify-status" aria-live="polite">
+            Checking for Spotify app…
+          </p>
+
+          <div class="spotify-actions">
+            <a
+              id="btn-open-spotify"
+              class="btn-spotify"
+              href="spotify:track:4OMj5QWwvYSUs9O0hsymts"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.624.624 0 0 1 .207.857zm1.223-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.793c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.955 1.612z" />
+              </svg>
+              <span>Open in Spotify App</span>
+            </a>
+
+            <a
+              id="btn-open-spotify-web"
+              class="btn-secondary-glass"
+              href="https://open.spotify.com/track/4OMj5QWwvYSUs9O0hsymts?si=a15d54e70d694e00"
+              target="_blank"
+              rel="noopener"
+            >
+              Play on Spotify Web
+            </a>
+
+            <button type="button" class="btn-secondary-glass" id="btn-read-again">
+              Read Our Letter Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Three.js (UMD build works on both hosted URLs and local file:// preview) for rich 3D atmosphere, interlocking golden wedding bands, rose petals & celebration fireworks -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
